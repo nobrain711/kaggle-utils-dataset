@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[project]
+name = "kaggle-utils-dataset"
+version = "0.1.0b1"
+description = "Automated workflow for dataset discovery and downloading in ML/DL and data analysis projects."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "Nobrain711" }]
+dependencies = [
+    "kaggle>=1.5"
+]
