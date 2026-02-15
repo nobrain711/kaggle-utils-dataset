@@ -1,9 +1,11 @@
 🌐 Language
 
-- 🇺🇸 [English](docs/en/architecture.md)
-- 🇰🇷 [한국어](docs/kr/architecture.md)
+- 🇺🇸 [English](docs/en/README.md)
+- 🇰🇷 [한국어](docs/kr/README.md)
+- [main](../../README.md)
 
-# kaggle-utils-dataset (0.1.0b1)
+
+# kaggle-utils-dataset (0.1.0b2)
 
 [![PyPI version](https://img.shields.io/pypi/v/kaggle-utils-dataset)](https://pypi.org/project/kaggle-utils-dataset/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -251,6 +253,6 @@ src/
 ## License
 
 Distributed under the MIT License.
-See the  [LICENSE](LICENSE)  for more information.
+See the  [LICENSE](../../LICENSE)  for more information.
 
 ---

@@ -1,256 +1,257 @@
-🌐 Language
+🌐 언어 선택
+- 
+- 🇺🇸 [English](docs/en/README.md)
+- 🇰🇷 [한국어](docs/kr/README.md)
+- [main](../../README.md)
 
-- 🇺🇸 [English](docs/en/architecture.md)
-- 🇰🇷 [한국어](docs/kr/architecture.md)
+# kaggle-utils-dataset (0.1.0b2)
 
-# kaggle-utils-dataset (0.1.0b1)
-
-[![PyPI version](https://img.shields.io/pypi/v/kaggle-utils-dataset)](https://pypi.org/project/kaggle-utils-dataset/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![PyPI
+version](https://img.shields.io/pypi/v/kaggle-utils-dataset)](https://pypi.org/project/kaggle-utils-dataset/)
+[![License:
+MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
 ![Status](https://img.shields.io/badge/status-beta-orange)
 [![GitHub](https://img.shields.io/badge/GitHub-nobrain711%2Fkaggle--utils--dataset-black)](https://github.com/nobrain711/kaggle-utils-dataset)
-[![GitHub stars](https://img.shields.io/github/stars/nobrain711/kaggle-utils-dataset?style=social)](https://github.com/nobrain711/kaggle-utils-dataset)
+[![GitHub
+stars](https://img.shields.io/github/stars/nobrain711/kaggle-utils-dataset?style=social)](https://github.com/nobrain711/kaggle-utils-dataset)
 
-Utilities for checking, downloading, and extracting Kaggle datasets
-within ML/DL and data analysis workflows.
+ML/DL 및 데이터 분석 워크플로우에서 Kaggle 데이터셋을 확인하고, 다운로드
+및 추출하기 위한 경량 유틸리티 패키지입니다.
 
----
+------------------------------------------------------------------------
 
-## Features
+## 주요 기능
 
-* Check whether a dataset directory exists and list contained files
-* Download and unzip Kaggle datasets using Kaggle CLI
-* Configurable dataset root directory via environment variable
-* Lightweight, reusable design for notebook and local workflows
+- 데이터셋 디렉토리 존재 여부 확인 및 포함 파일 목록 조회
+- Kaggle CLI를 이용한 데이터셋 다운로드 및 압축 해제
+- 환경 변수를 통한 데이터셋 루트 디렉토리 설정
+- 노트북 및 로컬 환경에 적합한 가볍고 재사용 가능한 설계
 
----
+------------------------------------------------------------------------
 
-## Requirements
+## 요구 사항
 
-* Python 3.10+
-* Kaggle API credentials configured (`kaggle.json`)
+- Python 3.10 이상
+- Kaggle API 인증 정보(`kaggle.json`) 설정 완료
 
-> The `kaggle` package is installed automatically as a dependency.
+> `kaggle` 패키지는 의존성으로 자동 설치됩니다.
 
-### Configure Kaggle API token
+### Kaggle API 토큰 설정 방법
 
-1. Go to Kaggle → settings → API → Legacy API Credentials → Create Legacy API Key
-2. Move the downloaded `kaggle.json` to:
+1. Kaggle → Settings → API → Legacy API Credentials → Create Legacy API
+   Key 클릭
+2. 다운로드된 `kaggle.json` 파일을 아래 경로로 이동
 
 - macOS / Linux / WSL:
 
-```bash
+``` bash
 ~/.kaggle/kaggle.json
 ```
 
-- Windows
+- Windows:
 
-```PowerShell
+``` powershell
 %USERPROFILE%\.kaggle\kaggle.json
 ```
 
-3. (Unix-like systems only)
+3. (Unix 계열 시스템에서만)
 
-```bash
+``` bash
 chmod 600 ~/.kaggle/kaggle.json
 ```
 
----
+------------------------------------------------------------------------
 
-## Installation
+## 설치 방법
 
-### pip (Recommended)
+### pip (권장)
 
-#### Install from PyPI
+#### PyPI에서 설치
 
-```bash
+``` bash
 pip install kaggle-utils-dataset
 ```
 
-#### Local Install (non-editable)
+#### 로컬 설치 (일반 모드)
 
-from project root:
+프로젝트 루트에서:
 
-```bash
+``` bash
 pip install .
 ```
 
-#### Local (editable mode – recommended for development)
+#### 로컬 설치 (Editable 모드 -- 개발용 권장)
 
-from project root:
+프로젝트 루트에서:
 
-```bash
+``` bash
 pip install -e .
 ```
 
-### uv (Fast Python package manager)
+### uv (빠른 Python 패키지 매니저)
 
-Create and use a virtual environment
+가상 환경 생성:
 
-From the project root:
-
-```bash
+``` bash
 uv venv
 ```
 
 #### macOS / Linux / WSL:
 
-```bash
+``` bash
 source .venv/bin/activate
 ```
 
 #### Windows (PowerShell):
 
-```PowerShell
+``` powershell
 .venv\Scripts\Activate.ps1
 ```
 
-#### Local install (non-editable)
+#### 로컬 설치 (일반 모드)
 
-```bash
+``` bash
 uv pip install .
 ```
 
-#### Local (editable mode – recommended for development)
+#### 로컬 설치 (Editable 모드)
 
-```bash
+``` bash
 uv pip install -e .
 ```
 
-### Configuration
+------------------------------------------------------------------------
 
-Dataset root directory defaults to:
+## 환경 설정
 
-```text
+기본 데이터셋 루트 디렉토리:
+
+``` text
 datasets
 ```
 
-Override it via environment variable:
+환경 변수를 통해 변경 가능:
 
 #### macOS / Linux:
 
-```bash
+``` bash
 export KAGGLE_INPUT_DIR="datasets"
 ```
 
-Windows (PowerShell):
+#### Windows (PowerShell):
 
-```PowerShell
+``` powershell
 setx KAGGLE_INPUT_DIR "datasets"
 ```
 
-> Note (Windows):   
-> `setx` applies to new terminals. Restart your terminal after running it.
----
+> Windows에서 `setx` 실행 후 새 터미널을 열어야 적용됩니다.
 
-## Usage
+------------------------------------------------------------------------
 
-### 1️⃣ Check Local Dataset
+## 사용 방법
 
-```python
-from kaggle_utils_package import check
+### 1️⃣ 로컬 데이터셋 확인
+
+``` python
+from kaggle_utils import check
 
 result = check("titanic")
 
 if not result:
-    print("Dataset not found or empty.")
+    print("데이터셋이 존재하지 않거나 비어 있습니다.")
 else:
     print(result)
 ```
 
-Example return:
+예시 반환값:
 
-```python
+``` python
 {
     "datasets/titanic": ["train.csv", "test.csv"]
 }
 ```
 
----
+------------------------------------------------------------------------
 
-### 2️⃣ Download Dataset
+### 2️⃣ 데이터셋 다운로드
 
-```python
-from kaggle_utils_package import download
+``` python
+from kaggle_utils import download
 
 files = download(owner="heptapod", dataset="titanic")
 
 print(files)
 ```
 
-If the dataset does not exist or the CLI fails,   
-a `RuntimeError` will be raised.
+데이터셋이 존재하지 않거나 CLI 실행에 실패하면\
+`RuntimeError`가 발생합니다.
 
----
+------------------------------------------------------------------------
 
-## Error Handling
+## 에러 처리
 
-* check() → returns empty dict {} if dataset is missing
-* download() → raises RuntimeError on failure
-* Kaggle Notebook environments are not supported
+- `check()` → 데이터셋이 없으면 빈 딕셔너리 `{}` 반환
+- `download()` → 실패 시 `RuntimeError` 발생
+- Kaggle Notebook 환경은 지원하지 않습니다
 
----
+------------------------------------------------------------------------
 
-## Project Structure
+## 프로젝트 구조
 
-```
-src/
-  kaggle_utils/
-    __init__.py
-    config.py
-    check.py
-    download.py
-```
+    src/
+      kaggle_utils/
+        __init__.py
+        config.py
+        check.py
+        download.py
 
----
+------------------------------------------------------------------------
 
-## Design Philosophy
+## 설계 철학
 
-* Separation of concerns
-* Minimal external dependencies
-* Clear failure handling strategy
-* Designed for local ML experimentation
+- 관심사의 분리 (Separation of Concerns)
+- 최소한의 외부 의존성
+- 명확한 실패 처리 전략
+- 로컬 ML 실험 환경에 최적화된 구조
 
----
+------------------------------------------------------------------------
 
-## Roadmap
+## 로드맵
 
 ### beta 0.2.0
 
-* download_if_not_exists() orchestration helper
-* Logging support
-* Retry mechanism
+- download_if_not_exists() 오케스트레이션 헬퍼 추가
+- 로깅 기능 지원
+- 재시도(Retry) 메커니즘 구현
 
-### beta 0.3.0 (Authentication milestone)
+### beta 0.3.0 (인증 마일스톤)
 
-* Credential setup helper (`init` command)
-* Automatic kaggle.json detection from Downloads
-* Secure installation to `~/.kaggle/`
-* Permission handling (Unix-like systems)
-* CLI-based authentication validation
-* Clear authentication error guidance
+- Credential 자동 설정 헬퍼 (`init` 명령)
+- Downloads 폴더에서 kaggle.json 자동 탐색
+- `~/.kaggle/` 경로로 안전한 설치
+- Unix 계열 권한 설정 지원
+- CLI 기반 인증 검증
+- 인증 오류에 대한 명확한 안내
 
 ### beta 0.4.0
 
-* Enhanced CLI experience
-* Configuration management support
-* Improved download workflow stability
-* Extended retry/backoff strategies
-* Expanded test coverage
+- 향상된 CLI 경험
+- 설정 관리 기능 지원
+- 다운로드 워크플로우 안정성 개선
+- 확장된 재시도/백오프 전략
+- 테스트 커버리지 확대
 
 ### 1.0.0
 
-* Stable public API
-* Full CLI integration
-* Semantic versioning guarantee
-* PyPI publication
+- 안정화된 Public API
+- 전체 CLI 통합
+- Semantic Versioning 보장
+- PyPI 정식 배포
 
----
+------------------------------------------------------------------------
 
-## License
+## 라이선스
 
-Distributed under the MIT License.
-See the  [LICENSE](LICENSE)  for more information.
-
----
+MIT 라이선스에 따라 배포됩니다.\
+자세한 내용은 [LICENSE](../../LICENSE)를 참고하세요.
