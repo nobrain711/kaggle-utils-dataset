@@ -1,155 +1,68 @@
-🌐 Language
-
-- 🇺🇸 [English](docs/en/README.md)
-- 🇰🇷 [한국어](docs/kr/README.md)
-
-# kaggle-utils-dataset (0.1.0b2)
+# kaggle-utils-dataset
 
 [![PyPI version](https://img.shields.io/pypi/v/kaggle-utils-dataset)](https://pypi.org/project/kaggle-utils-dataset/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
 ![Status](https://img.shields.io/badge/status-beta-orange)
-[![GitHub](https://img.shields.io/badge/GitHub-nobrain711%2Fkaggle--utils--dataset-black)](https://github.com/nobrain711/kaggle-utils-dataset)
 [![GitHub stars](https://img.shields.io/github/stars/nobrain711/kaggle-utils-dataset?style=social)](https://github.com/nobrain711/kaggle-utils-dataset)
 
-Utilities for checking, downloading, and extracting Kaggle datasets
-within ML/DL and data analysis workflows.
+Utilities for checking, downloading, and extracting Kaggle datasets  
+for **local ML / DL and data analysis workflows**.
+
+>  PyPI package: `kaggle-utils-dataset`  
+>  Python import: `kaggle_utils_package`
+
+---
+
+## Language
+
+- 🇺🇸 [English](docs/en/README.md)
+- 🇰🇷 [한국어](docs/kr/README.md)
+
+---
+
+## Overview
+
+This project provides a **minimal, reliable wrapper around the Kaggle CLI**  
+to streamline dataset handling in local environments such as:
+
+- Jupyter notebooks
+- ML / DL experiments
+- Data analysis scripts
+
+It focuses on:
+- Simple APIs
+- Clear failure behavior
+- Zero magic, explicit control
+
+> Kaggle Notebook environments are **not supported**.
 
 ---
 
 ## Features
 
-* Check whether a dataset directory exists and list contained files
-* Download and unzip Kaggle datasets using Kaggle CLI
-* Configurable dataset root directory via environment variable
-* Lightweight, reusable design for notebook and local workflows
-
----
-
-## Requirements
-
-* Python 3.10+
-* Kaggle API credentials configured (`kaggle.json`)
-
-> The `kaggle` package is installed automatically as a dependency.
-
-### Configure Kaggle API token
-
-1. Go to Kaggle → settings → API → Legacy API Credentials → Create Legacy API Key
-2. Move the downloaded `kaggle.json` to:
-
-- macOS / Linux / WSL:
-
-```bash
-~/.kaggle/kaggle.json
-```
-
-- Windows
-
-```PowerShell
-%USERPROFILE%\.kaggle\kaggle.json
-```
-
-3. (Unix-like systems only)
-
-```bash
-chmod 600 ~/.kaggle/kaggle.json
-```
+- Check whether a Kaggle dataset already exists locally
+- Download and unzip datasets via Kaggle CLI
+- Lightweight, notebook-friendly API
+- Configurable dataset root directory
+- Clear error handling strategy
 
 ---
 
 ## Installation
 
-### pip (Recommended)
-
-#### Install from PyPI
-
 ```bash
 pip install kaggle-utils-dataset
 ```
 
-#### Local Install (non-editable)
-
-from project root:
-
-```bash
-pip install .
-```
-
-#### Local (editable mode – recommended for development)
-
-from project root:
-
-```bash
-pip install -e .
-```
-
-### uv (Fast Python package manager)
-
-Create and use a virtual environment
-
-From the project root:
-
-```bash
-uv venv
-```
-
-#### macOS / Linux / WSL:
-
-```bash
-source .venv/bin/activate
-```
-
-#### Windows (PowerShell):
-
-```PowerShell
-.venv\Scripts\Activate.ps1
-```
-
-#### Local install (non-editable)
-
-```bash
-uv pip install .
-```
-
-#### Local (editable mode – recommended for development)
-
-```bash
-uv pip install -e .
-```
-
-### Configuration
-
-Dataset root directory defaults to:
-
-```text
-datasets
-```
-
-Override it via environment variable:
-
-#### macOS / Linux:
-
-```bash
-export KAGGLE_INPUT_DIR="datasets"
-```
-
-Windows (PowerShell):
-
-```PowerShell
-setx KAGGLE_INPUT_DIR "datasets"
-```
-
-> Note (Windows):   
-> `setx` applies to new terminals. Restart your terminal after running it.
 ---
 
-## Usage
+## Quick Start
 
-### 1️⃣ Check Local Dataset
+### Check local dataset
 
 ```python
-from kaggle_utils_package import check
+from kaggle_utils_dataset import check
 
 result = check("titanic")
 
@@ -159,98 +72,69 @@ else:
     print(result)
 ```
 
-Example return:
-
-```python
-{
-    "datasets/titanic": ["train.csv", "test.csv"]
-}
-```
-
 ---
 
-### 2️⃣ Download Dataset
+### Download dataset
 
 ```python
-from kaggle_utils_package import download
+from kaggle_utils_dataset import download
 
-files = download(owner="heptapod", dataset="titanic")
-
+files = download(owner="competitions", dataset="titanic")
 print(files)
 ```
 
-If the dataset does not exist or the CLI fails,   
+If the dataset does not exist or the Kaggle CLI fails,  
 a `RuntimeError` will be raised.
-
----
-
-## Error Handling
-
-* check() → returns empty dict {} if dataset is missing
-* download() → raises RuntimeError on failure
-* Kaggle Notebook environments are not supported
 
 ---
 
 ## Project Structure
 
-```
-src/
-  kaggle_utils/
-    __init__.py
-    config.py
-    check.py
-    download.py
+```text
+kaggle-utils-dataset/
+├─ .gitignore
+├─ LICENSE
+├─ pyproject.toml
+├─ README.md            
+├─ structure.txt          
+│
+├─ docs/                  
+│  ├─ en/
+│  │  ├─ README.md        
+│  │  ├─ README_PYPI.md   
+│  │  └─ architecture.md  
+│  │
+│  └─ kr/
+│     ├─ README.md        
+│     └─ architecture.md  
+│
+└─ src/
+   └─ kaggle_utils_dataset/
+      ├─ __init__.py
+      ├─ config.py        
+      ├─ check.py         
+      └─ download.py      
 ```
 
 ---
 
 ## Design Philosophy
 
-* Separation of concerns
-* Minimal external dependencies
-* Clear failure handling strategy
-* Designed for local ML experimentation
+- **Separation of concerns**
+- **Minimal external dependencies**
+- **Explicit failures over silent behavior**
+- Designed for **local experimentation**, not hosted platforms
 
 ---
 
-## Roadmap
+## Documentation
 
-### beta 0.2.0
-
-* download_if_not_exists() orchestration helper
-* Logging support
-* Retry mechanism
-
-### beta 0.3.0 (Authentication milestone)
-
-* Credential setup helper (`init` command)
-* Automatic kaggle.json detection from Downloads
-* Secure installation to `~/.kaggle/`
-* Permission handling (Unix-like systems)
-* CLI-based authentication validation
-* Clear authentication error guidance
-
-### beta 0.4.0
-
-* Enhanced CLI experience
-* Configuration management support
-* Improved download workflow stability
-* Extended retry/backoff strategies
-* Expanded test coverage
-
-### 1.0.0
-
-* Stable public API
-* Full CLI integration
-* Semantic versioning guarantee
-* PyPI publication
-
+- Wiki: https://github.com/nobrain711/kaggle-utils-dataset/wiki
+- Roadmap & Contributing:  
+  https://github.com/nobrain711/kaggle-utils-dataset/wiki/Roadmap-&-Contributing
 ---
 
 ## License
 
-Distributed under the MIT License.
-See the  [LICENSE](LICENSE)  for more information.
-
----
+Distributed under the MIT License.  
+See [LICENSE](LICENSE) for more information.
