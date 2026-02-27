@@ -10,7 +10,7 @@ Utilities for checking, downloading, and extracting Kaggle datasets
 for **local ML / DL and data analysis workflows**.
 
 >  PyPI package: `kaggle-utils-dataset`  
->  Python import: `kaggle_utils_package`
+>  Python import: `kaggle_utils_dataset`
 
 ---
 
