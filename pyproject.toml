@@ -15,7 +15,11 @@ description = "Automated workflow for dataset discovery and downloading in ML/DL
 readme = "./docs/en/README_PYPI.md"
 requires-python = ">=3.10"
 license = { file = "LICENSE" }
-authors = [{ name = "Nobrain711" }]
+authors = [
+    { name = "Nobrain711" },
+    { name = "Gloveman" },
+    { name = "ppemt666" }
+]
 dependencies = [
     "kaggle>=1.5"
 ]
