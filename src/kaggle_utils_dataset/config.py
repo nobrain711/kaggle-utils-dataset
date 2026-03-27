@@ -25,7 +25,8 @@
 #
 #  Updated:
 #  - 2026-02-11: initial version (beta 0.1.0)
+#  - 2026-03-27: dir name exchange (dataset → data) (beta 0.1.0)
 #  ========================================================================
 import os
 
-KAGGLE_INPUT_DIR = os.getenv("KAGGLE_INPUT_DIR", "datasets")
+KAGGLE_INPUT_DIR = os.getenv("KAGGLE_INPUT_DIR", "data")
