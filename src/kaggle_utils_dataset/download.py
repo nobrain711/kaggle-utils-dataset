@@ -25,9 +25,10 @@
 #
 #  Updated:
 #  - 2026-02-11: initial version (beta 0.1.0)
+#  - 2026-03-27: subprocess delete and kaggle add(beta 0.1.0)
 #  ========================================================================
 import os
-import subprocess
+import kaggle
 from typing import Dict, List
 
 from .config import KAGGLE_INPUT_DIR
@@ -70,43 +71,49 @@ def download(owner: str, dataset: str) -> Dict[str, List[str]]:
     os.makedirs(target_dir, exist_ok=True)
 
     try:
-        # Delegates dataset retrieval to Kaggle CLI.
-        # This assumes that Kaggle API credentials are properly configured.
-        # -d: dataset reference
-        # -p: download path
-        # --unzip: automatically extract after download
-        subprocess.run(
-            [
-                "kaggle", 'datasets', 'download',
-                "-d", ref,
-                "-p", target_dir,
-                "--unzip"
-            ],
-            check=True,
+        # Explicitly authenticates using kaggle.json.
+        # Although authentication is attempted automatically at import time,
+        # calling this explicitly ensures that an authentication failure raises
+        # an exception here — making it easy to distinguish auth failures
+        # from download failures.
+        kaggle.api.authenticate()
+
+    except Exception as e:
+        raise RuntimeError(
+            "Kaggle authentication failed. "
+            "Ensure kaggle.json exists at ~/.kaggle/kaggle.json."
+        ) from e
+
+    try:
+        # Performs the download and extraction purely via a Python function call —
+        # no subprocess or CLI involved.
+        # Equivalent to: "kaggle datasets download -d REF -p PATH --unzip"
+        kaggle.api.dataset_download_files(
+            dataset=ref,
+            path=target_dir,
+            unzip=True,  # Automatically extract archive after download
+            quiet=False,  # Print download progress to the terminal
         )
 
-        # Build return structure (same format as check function)
-        result: Dict[str, List[str]] = {}
-        for dirname, _, filenames in os.walk(target_dir):
-            if filenames:
-                result[dirname] = filenames
-
-        # If the download command succeeded but no files were extracted,
-        # treat it as an invalid dataset state and raise an error.
-        if not result:
-            raise RuntimeError(
-                "Download succeeded but no files were found after extraction."
-            )
-
-        # return for dataset path and filename
-        return result
-
-    except subprocess.CalledProcessError as e:
-        """
-        Raised when Kaggle CLI returns a non-zero exit code
-        (e.g., dataset not found, invalid credentials, or network issues)
-        Re-raise as RuntimeError to abstract subprocess-specific details.
-        """
+    except Exception as e:
         raise RuntimeError(
-            "Kaggle download failed. Check owner/dataset or credentials."
+            f"Kaggle download failed for '{ref}'. "
+            "Check that the owner/dataset slug is correct and you have access."
         ) from e
+
+    # Collect the list of downloaded files.
+    # os.walk recursively traverses all subdirectories under target_dir.
+    result: Dict[str, List[str]] = {}
+    for dirpath, _, filenames in os.walk(target_dir):
+        if filenames:
+            result[dirpath] = filenames
+
+    # Even if the download appeared to succeed, treat an empty result
+    # as an invalid state — no files means something went wrong silently.
+    if not result:
+        raise RuntimeError(
+            "Download appeared to succeed but no files were found after extraction. "
+            f"Check the target directory: {target_dir}"
+        )
+
+    return result
