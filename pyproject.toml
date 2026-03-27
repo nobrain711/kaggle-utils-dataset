@@ -10,7 +10,7 @@ where = ["src"]
 
 [project]
 name = "kaggle-utils-dataset"
-version = "0.1.0b2"
+version = "0.1.0b3"
 description = "Automated workflow for dataset discovery and downloading in ML/DL and data analysis projects."
 readme = "./docs/en/README_PYPI.md"
 requires-python = ">=3.10"
